@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        /* --- CSS STYLING --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        /* Validation Styles */
+        .form-group.success input {
+            border-color: #48bb78;
+        }
+
+        .form-group.error input {
+            border-color: #f56565;
+        }
+
+        .error-message {
+            color: #f56565;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Create Account</h2>
+        <form id="registrationForm" novalidate>
+            
+            <div class="form-group" id="usernameGroup">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+                <div class="error-message">Username must be at least 3 characters.</div>
+            </div>
+
+            <div class="form-group" id="emailGroup">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter email">
+                <div class="error-message">Please enter a valid email address.</div>
+            </div>
+
+            <div class="form-group" id="passwordGroup">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+                <div class="error-message">Password must be at least 6 characters.</div>
+            </div>
+
+            <div class="form-group" id="confirmPasswordGroup">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter password">
+                <div class="error-message">Passwords do not match.</div>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const username = document.getElementById('username');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+
+        // Helper function to show error status
+        function setError(inputGroup) {
+            inputGroup.classList.add('error');
+            inputGroup.classList.remove('success');
+        }
+
+        // Helper function to show success status
+        function setSuccess(inputGroup) {
+            inputGroup.classList.add('success');
+            inputGroup.classList.remove('error');
+        }
+
+        // Regular expression for basic email validation
+        function isValidEmail(emailVal) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(emailVal).toLowerCase());
+        }
+
+        // Main validation function
+        function validateInputs() {
+            const usernameVal = username.value.trim();
+            const emailVal = email.value.trim();
+            const passwordVal = password.value.trim();
+            const confirmPasswordVal = confirmPassword.value.trim();
+            let isFormValid = true;
+
+            // Username Validation
+            if (usernameVal.length < 3) {
+                setError(document.getElementById('usernameGroup'));
+                isFormValid = false;
+            } else {
+                setSuccess(document.getElementById('usernameGroup'));
+            }
+
+            // Email Validation
+            if (!isValidEmail(emailVal)) {
+                setError(document.getElementById('emailGroup'));
+                isFormValid = false;
+            } else {
+                setSuccess(document.getElementById('emailGroup'));
+            }
+
+            // Password Validation
+            if (passwordVal.length < 6) {
+                setError(document.getElementById('passwordGroup'));
+                isFormValid = false;
+            } else {
+                setSuccess(document.getElementById('passwordGroup'));
+            }
+
+            // Confirm Password Validation
+            if (confirmPasswordVal === '' || confirmPasswordVal !== passwordVal) {
+                setError(document.getElementById('confirmPasswordGroup'));
+                isFormValid = false;
+            } else {
+                setSuccess(document.getElementById('confirmPasswordGroup'));
+            }
+
+            return isFormValid;
+        }
+
+        // Form Submit Event Listener
+        form.addEventListener('submit', function(e) {
+            // Prevent the default browser form submission
+            e.preventDefault(); 
+
+            // Validate inputs; if true, proceed
+            if (validateInputs()) {
+                alert('Registration Successful! 🎉');
+                form.reset(); // Clear the form
+                
+                // Clear success classes after reset
+                document.querySelectorAll('.form-group').forEach(group => {
+                    group.classList.remove('success');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
